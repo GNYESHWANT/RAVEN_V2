@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robot-native-engine"
+version = "0.1.0"
+description = "Modular robotics simulation and field recording foundations"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23", "scipy>=1.9"]
+
+[project.optional-dependencies]
+hardware = ["opencv-python>=4.8", "pyserial>=3.5", "gpiozero>=2"]
+pointcloud = ["open3d>=0.18"]
+parquet = ["pandas>=2", "pyarrow>=12"]
+simulation = ["pybullet>=3.2"]
+training = ["gymnasium>=0.29"]
+test = ["pytest>=7"]
+
+[project.scripts]
+rne-evaluate = "robot_native_engine.render_eval.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

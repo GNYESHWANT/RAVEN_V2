@@ -1,0 +1,3 @@
+# Minimal runtime. Install extras with pip install -e '.[hardware,pointcloud,test]'.
+numpy>=1.23
+scipy>=1.9
